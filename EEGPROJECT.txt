@@ -1,0 +1,35 @@
+const int eegPin = A0;     // EEG sensor output connected to A0
+int threshold = 700;       // Blink detection threshold
+
+void setup() {
+  Serial.begin(115200);   // Start serial communication
+}
+
+void loop() {
+
+  int eegValue = analogRead(eegPin);   // Read EEG signal
+
+  Serial.println(eegValue);            // Print value for Serial Plotter
+
+  // Blink Detection
+  if (eegValue > threshold && eegValue < 850) {
+    Serial.println("Blink Detected");
+  }
+
+  // High Stress Level
+  if (eegValue >= 850 && eegValue < 950) {
+    Serial.println("High Stress Level");
+  }
+
+  // Relaxed / Sleepy State
+  if (eegValue < 450) {
+    Serial.println("Sleepy / Relaxed State");
+  }
+
+  // Possible Seizure Activity
+  if (eegValue >= 950) {
+    Serial.println("Possible Seizure Activity");
+  }
+
+  delay(40);   // Small delay for stable readings
+}
